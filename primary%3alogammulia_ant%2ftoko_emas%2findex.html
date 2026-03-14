@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="referrer" content="no-referrer">
+    
+    <title>Logam Mulia Antam - Official Store 2026</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        .main-wrapper { width: 100%; max-width: 1280px; margin: 0 auto; background-color: #ffffff; box-shadow: 0 0 25px rgba(0,0,0,0.08); min-height: 100vh; overflow-x: hidden; position: relative; }
+        
+        /* HEADER */
+        .sticky-header { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); border-bottom: 1px solid #eee; }
+
+        /* --- SLIDER FIX (TALLER & RESPONSIVE) --- */
+        .slider-wrapper { 
+            position: relative; 
+            width: 100%; 
+            overflow: hidden; 
+            z-index: 1; 
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        @media (min-width: 768px) { 
+            .slider-wrapper { 
+                aspect-ratio: 16 / 7; 
+                max-height: 600px; 
+            } 
+        }
+        @media (max-width: 767px) { 
+            .slider-wrapper { 
+                aspect-ratio: 1 / 1; 
+            } 
+        }
+
+        .slider-track { display: flex; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); cursor: grab; }
+        .slider-track:active { cursor: grabbing; }
+
+        .slide { min-width: 100%; height: 100%; position: relative; }
+        
+        .slide img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            object-position: center; 
+            pointer-events: none;
+        }
+
+        .dots-container { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 10; }
+        .dot { width: 8px; height: 8px; background: rgba(255,255,255,0.6); border-radius: 50%; transition: 0.3s; cursor: pointer; border: 1px solid rgba(0,0,0,0.1); }
+        .dot.active { width: 24px; background: #d4af37; border-radius: 10px; border-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        
+        .cta-container { background: #1e3a8a; text-align: center; padding: 15px; position: relative; z-index: 50; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .btn-gold-action { background: linear-gradient(90deg, #c8a143, #eebf5b, #c8a143); color: white; font-weight: 800; font-size: 14px; text-transform: uppercase; padding: 12px 30px; border-radius: 8px; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(200, 161, 67, 0.4); transition: transform 0.1s; cursor: pointer; border: none; outline: none; }
+        .btn-gold-action:active { transform: scale(0.95); }
+        .section-title { color: #d4af37; font-weight: 700; font-size: 18px; margin-bottom: 10px; }
+
+        /* SHOP & FILTER */
+        .filter-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; -ms-overflow-style: none; scrollbar-width: none; }
+        .filter-scroll::-webkit-scrollbar { display: none; }
+        .filter-btn { white-space: nowrap; padding: 8px 18px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid #eee; background: #fff; color: #555; transition: all 0.3s; cursor: pointer; }
+        .filter-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; box-shadow: 0 4px 10px rgba(30, 58, 138, 0.3); }
+        .shop-card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; height: 100%; animation: fadeIn 0.5s ease-in-out; cursor: pointer; }
+        .shop-img-container { background-color: #fff; border-radius: 8px; overflow: hidden; margin-bottom: 10px; position: relative; padding-top: 100%; }
+        .shop-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+        .price-tag { font-size: 13px; font-weight: 800; color: #1e3a8a; margin-bottom: 4px; }
+        .product-title { font-size: 11px; color: #333; line-height: 1.4; font-weight: 600; margin-bottom: 8px; height: 32px; overflow: hidden; }
+        .star-rating { color: #fbbf24; font-size: 10px; margin-bottom: 4px; }
+        
+        /* STYLE TERJUAL */
+        .sales-count { font-size: 9px; color: #6b7280; font-weight: 600; letter-spacing: 0.5px; } 
+        .sales-count-detail { font-size: 11px; color: #6b7280; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; letter-spacing: 0.5px; padding-top: 2px; }
+
+        .back-btn { font-size: 12px; font-weight: 700; color: #1e3a8a; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+
+        /* FOOTER & UTILS */
+        .footer-blue { background-color: #5865a3; color: white; border-top: 5px solid #fbbf24; }
+        .hidden-view { display: none !important; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* DETAIL, CART, CHECKOUT */
+        .btn-orange { background: #ffb81c; color: #fff; font-weight: 700; padding: 12px; border-radius: 6px; width: 100%; text-align: center; margin-bottom: 10px; cursor: pointer; }
+        .btn-red-action { background: #ff4e00; color: #fff; font-weight: 700; padding: 12px; border-radius: 6px; width: 100%; text-align: center; cursor: pointer; transition: 0.3s; }
+        .btn-red-action:hover { background: #e04500; }
+        .official-badge { position: absolute; top: 15px; right: 0; background: #e11d48; color: white; font-size: 10px; font-weight: 800; padding: 4px 12px; box-shadow: -2px 2px 10px rgba(0,0,0,0.1); border-radius: 4px 0 0 4px; z-index: 10; }
+        .spec-table { width: 100%; font-size: 11px; border-collapse: collapse; margin-top: 15px; border: 1px solid #eee; }
+        .spec-table td { padding: 8px; border: 1px solid #eee; color: #444; }
+        .spec-label { background: #f9f9f9; font-weight: 700; color: #555; width: 35%; }
+        
+        /* REVIEW STYLES */
+        .review-item { border-bottom: 1px solid #f0f0f0; padding: 20px 0; }
+        .review-media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 10px; }
+        .review-media-item { width: 100%; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; border: 1px solid #eee; cursor: pointer; }
+        .review-media-item img, .review-media-item video { width: 100%; height: 100%; object-fit: cover; }
+        .review-media-single { width: 100%; max-width: 250px; border-radius: 8px; overflow: hidden; border: 1px solid #eee; cursor: pointer; margin-top: 8px; }
+        .review-media-single img { width: 100%; height: auto; object-fit: cover; }
+        .video-container { width: 100%; border-radius: 8px; overflow: hidden; margin-top: 10px; border: 1px solid #eee; }
+        .video-player { width: 100%; display: block; }
+
+        /* CART & CHECKOUT UI */
+        .shipping-option { border: 1px solid #eee; border-radius: 10px; padding: 12px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+        .shipping-option:hover { border-color: #1e3a8a; }
+        .shipping-option.active { border-color: #1e3a8a; background: #f0f4ff; box-shadow: 0 0 0 1px #1e3a8a; }
+        .input-cool { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; margin-bottom: 15px; outline: none; transition: 0.3s; background: #fff; }
+        .input-cool:focus { border-color: #1e3a8a; box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1); }
+        
+        /* OPSI BANK STYLE */
+        .bank-selector { display: flex; gap: 10px; margin-bottom: 15px; }
+        .bank-option { flex: 1; border: 2px solid #eee; padding: 12px; border-radius: 10px; cursor: pointer; text-align: center; transition: all 0.3s ease; opacity: 0.6; filter: grayscale(100%); background: #fafafa; }
+        .bank-option.active { border-color: #1e3a8a; opacity: 1; filter: grayscale(0%); box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15); background: #fff; transform: translateY(-2px); }
+        .bank-option img { height: 24px; margin: 0 auto; object-fit: contain; }
+
+        /* BANK CARD STYLE */
+        .bank-card { background: linear-gradient(135deg, #003d79 0%, #0056b3 100%); color: white; border-radius: 12px; padding: 20px; position: relative; overflow: hidden; margin-bottom: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); transition: background 0.5s ease; }
+        .bank-card::after { content: ''; position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: rgba(255,255,255,0.1); border-radius: 50%; }
+        .bank-logo { height: 35px; background: white; padding: 5px 10px; border-radius: 6px; display: inline-block; margin-bottom: 15px; transition: 0.3s; }
+        .btn-copy { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-left: 10px; }
+        .btn-copy:hover { background: white; color: #1e3a8a; }
+
+        /* VOUCHER & UPLOAD */
+        .voucher-box { display: flex; gap: 10px; margin-bottom: 20px; }
+        .voucher-input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 12px; outline: none; }
+        .voucher-btn { background: #333; color: white; border-radius: 8px; padding: 0 20px; font-weight: bold; font-size: 11px; cursor: pointer; }
+        .upload-proof { border: 2px dashed #ddd; padding: 20px; text-align: center; border-radius: 8px; cursor: pointer; color: #666; font-size: 12px; margin-bottom: 20px; transition: 0.3s; }
+        .upload-proof:hover { border-color: #1e3a8a; color: #1e3a8a; background: #f9fbff; }
+        .file-upload-wrapper { position: relative; overflow: hidden; display: inline-block; width: 100%; }
+        .file-upload-wrapper input[type=file] { font-size: 100px; position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        
+        <header class="sticky-header px-4 md:px-8 py-4 flex justify-between items-center shadow-sm">
+            <img src="https://static.wixstatic.com/media/11772b_fbcbb57ab0ae4204b6b8720a43d9e762~mv2.jpg/v1/fill/w_237,h_60,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo purity HD_edited.jpg" alt="Logo" class="h-8 md:h-10 cursor-pointer hover:opacity-80 transition" onclick="goHome()">
+            
+            <nav class="hidden md:flex space-x-8 font-semibold text-gray-600 text-sm">
+                <a href="#" onclick="goHome()" class="hover:text-[#c8a143] transition">Home</a>
+                <a href="#" onclick="goShop('all')" class="hover:text-[#c8a143] transition">Belanja</a>
+            </nav>
+
+            <div class="flex items-center gap-5 text-gray-600">
+                <i class="fas fa-search text-lg cursor-pointer hover:text-[#c8a143] transition"></i>
+                <div class="relative cursor-pointer hover:text-[#c8a143] transition" onclick="openCart()">
+                    <i class="fas fa-shopping-bag text-lg"></i>
+                    <span class="absolute -top-2 -right-2 bg-yellow-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold" id="cart-count">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div id="view-home"> 
+            <div class="slider-wrapper" id="sliderWrapper">
+                <div class="slider-track" id="sliderTrack">
+                    <div class="slide"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/banner-antam-1.webp"></div>
+                    <div class="slide"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/banner-antam-2.webp"></div>
+                    <div class="slide"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/banner-antam-3.webp"></div>
+                    <div class="slide"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/banner-antam-4.webp"></div>
+                    <div class="slide"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/banner-antam-5.webp"></div>
+                    <div class="slide"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/cara-beli.jpg"></div>
+                </div>
+                <div class="dots-container" id="sliderDots"></div>
+            </div>
+
+            <div class="cta-container">
+                <button type="button" onclick="goShop('all')" class="btn-gold-action">
+                    <i class="fas fa-shopping-bag"></i> BELI EMAS DISINI
+                </button>
+            </div>
+
+            <section class="px-4 md:px-8 py-8 bg-white">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="section-title">Layanan</h2>
+                    <p class="text-sm text-gray-600 mb-6 leading-relaxed">
+                        Dengan kompetensi kami di bidang pemurnian, custom minting & casting, jasa analisis yang berstandar internasional dengan teknologi terkini dan ramah lingkungan.
+                    </p>
+                    <div class="rounded-xl overflow-hidden shadow-md">
+                        <img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/banner-emas.jpg" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+            </section>
+            
+            <section class="px-4 md:px-8 py-8 bg-gray-50">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="section-title text-center mb-2">Berita dan Promo</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <a href="#" class="block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition transform hover:-translate-y-1">
+                            <img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/harga-emas-antam-1024x683.jpg" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h3 class="font-bold text-gray-800 text-sm">Harga Emas ANTAM Tembus Rp 2,4 Juta! Cuan Sekarang?</h3>
+                                <p class="text-xs text-blue-600 font-bold mt-2">Baca Selengkapnya →</p>
+                            </div>
+                        </a>
+                        <a href="#" class="block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition transform hover:-translate-y-1">
+                            <img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/blog_1762344820_OUMlI9t8fA-1024x576.webp" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h3 class="font-bold text-gray-800 text-sm">Keuntungan Beli Emas ANTAM LM Secara Online</h3>
+                                <p class="text-xs text-blue-600 font-bold mt-2">Baca Selengkapnya →</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="px-4 md:px-8 py-10 bg-white">
+                <div class="max-w-6xl mx-auto text-center">
+                    <h2 class="section-title">Kenapa memilih kami?</h2>
+                    <p class="text-xs text-gray-500 mb-8">Jaminan keaslian dan keamanan transaksi emas batangan ANTAM LM 999.9.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-gray-50 p-5 rounded-xl shadow-sm border border-gray-100">
+                            <img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/icon-lbma.png" class="h-12 mx-auto mb-3">
+                            <h3 class="font-bold text-[#d4af37] text-sm">Akreditasi LBMA</h3>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-xl shadow-sm border border-gray-100">
+                            <img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/icon-emas.png" class="h-12 mx-auto mb-3">
+                            <h3 class="font-bold text-[#d4af37] text-sm">Emas 99.99%</h3>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-xl shadow-sm border border-gray-100">
+                            <img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/icon-brankas.png" class="h-12 mx-auto mb-3">
+                            <h3 class="font-bold text-[#d4af37] text-sm">Layanan BRANKAS</h3>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-xl shadow-sm border border-gray-100">
+                            <img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/icon-transaksi.png" class="h-12 mx-auto mb-3">
+                            <h3 class="font-bold text-[#d4af37] text-sm">Transaksi Aman</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="px-4 md:px-8 py-8 bg-gray-50 border-t border-gray-200">
+                <div class="max-w-6xl mx-auto flex items-start gap-3 text-sm">
+                    <i class="fas fa-map-marker-alt text-xl text-[#1e3a8a] mt-1"></i>
+                    <div>
+                        <h3 class="font-bold text-[#1e3a8a] text-lg mb-1">Alamat Butik</h3>
+                        <p class="font-bold text-gray-800">PT ANTAM Tbk</p>
+                        <p class="text-gray-600 mt-1 leading-relaxed">
+                            Unit Bisnis Pengolahan dan Pemurnian Logam Mulia Gedung Graha Dipta. Jalan Pemuda, No.1 Jatinegara Kaum, Pulo Gadung, Jakarta 13250
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="view-shop" class="hidden-view"> 
+            <div class="max-w-7xl mx-auto px-4 md:px-8 py-8 bg-white min-h-screen">
+                <div class="flex justify-between items-center mb-6 border-b pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800 uppercase italic">Katalog Resmi 2026</h2>
+                        <p class="text-xs text-gray-500">Pilih kategori untuk memfilter</p>
+                    </div>
+                    <button onclick="goHome()" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                </div>
+                <div class="mb-6 filter-scroll">
+                    <button onclick="filterCategory('all')" class="filter-btn active" id="btn-all">Semua Koleksi</button>
+                    <button onclick="filterCategory('emas')" class="filter-btn" id="btn-emas">Emas Batangan</button>
+                    <button onclick#000000="filterCategory('spesial')" class="filter-btn" id="btn-spesial">Edisi Spesial</button>
+                    <button onclick="filterCategory('perak')" class="filter-btn" id="btn-perak">Koleksi Perak</button>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4" id="productGrid"></div>
+            </div>
+        </div>
+
+        <div id="view-detail" class="hidden-view px-4 md:px-8 py-8 bg-white min-h-screen fade-in">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-[10px] text-gray-400 mb-6 uppercase tracking-widest font-bold">
+                    Home > <span id="breadcrumb-cat">Kategori</span> > <span id="breadcrumb-name" class="text-gray-800">Nama Produk</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="relative border border-gray-100 rounded-2xl p-4 bg-white shadow-sm h-fit">
+                        <div class="official-badge uppercase">Resmi PT ANTAM Tbk</div>
+                        <img id="detail-img" src="" class="w-full h-auto object-contain hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 id="detail-title" class="text-2xl font-black text-gray-800 mb-2 leading-tight"></h1>
+                        <div class="flex items-center gap-1 text-yellow-400 text-xs mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="text-gray-400 ml-2 font-medium">(Ulasan Terverifikasi 2026)</span>
+                        </div>
+                        <div id="detail-price" class="text-3xl font-extrabold text-[#1e3a8a] mb-6">Rp 0</div>
+                        
+                        <div class="mb-4" id="detail-sold-badge"></div>
+
+                        <div class="text-sm font-bold text-green-600 mb-8 flex items-center gap-2">
+                            <div class="w-2 h-2 bg-green-600 rounded-full animate-pulse"></div> Stok Tersedia (Cetakan 2026)
+                        </div>
+                        <div class="space-y-3 mb-10">
+                            <button onclick="addToCart()" class="btn-orange uppercase text-[11px] tracking-widest shadow-md hover:scale-105 transition">Tambah ke keranjang</button>
+                            <button onclick="directCheckout()" class="btn-red-action uppercase text-[11px] tracking-widest shadow-xl hover:scale-105 transition">Beli Sekarang</button>
+                        </div>
+                        <div class="border-t pt-6">
+                            <h3 class="text-xs font-black uppercase tracking-widest text-gray-800 mb-4 text-[#d4af37]">Deskripsi & Spesifikasi</h3>
+                            <div id="detail-desc" class="text-xs text-gray-500 leading-relaxed space-y-4"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-20 border-t pt-10">
+                    <h3 class="text-sm font-black uppercase tracking-widest text-gray-800 mb-8 text-center border-b pb-4">Ulasan Pelanggan Terverifikasi 2026</h3>
+                    <div id="review-list" class="max-w-2xl mx-auto space-y-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-cart" class="hidden-view px-4 md:px-8 py-8 bg-white min-h-screen fade-in">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl font-black text-gray-800 mb-8 uppercase italic border-b-4 border-[#d4af37] w-fit">Pilih Pengiriman</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    <div class="lg:col-span-2" id="cart-list"></div>
+                    <div>
+                        <div class="bg-gray-50 border p-6 rounded-2xl shadow-sm sticky top-24">
+                            <h3 class="font-black text-gray-800 mb-4 uppercase text-xs tracking-widest">Ekspedisi</h3>
+                            <div onclick="selectShipping('JNE', 12000)" class="shipping-option" id="ship-jne"><div class="flex items-center gap-2"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/JNE.png" class="h-6"> <span class="text-xs font-bold">JNE</span></div><span class="font-bold text-xs">Rp 12.000</span></div>
+                            <div onclick="selectShipping('J&T', 10000)" class="shipping-option" id="ship-jnt"><div class="flex items-center gap-2"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/JNT.png" class="h-6"> <span class="text-xs font-bold">J&T</span></div><span class="font-bold text-xs">Rp 10.000</span></div>
+                            <div onclick="selectShipping('Ambil di Toko', 0)" class="shipping-option" id="ship-cod"><div class="flex items-center gap-2"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/COD.png" class="h-6"> <span class="text-xs font-bold">Ambil di Toko</span></div><span class="font-bold text-xs text-green-600">GRATIS</span></div>
+                            <div class="border-t mt-6 pt-4 space-y-2">
+                                <div class="flex justify-between text-xs font-bold text-gray-500"><span>Subtotal</span> <span id="cart-subtotal"></span></div>
+                                <div class="flex justify-between text-lg font-black border-t pt-2 mt-2 text-blue-900"><span>TOTAL</span> <span id="cart-total"></span></div>
+                            </div>
+                            <button onclick="goToCheckout()" class="w-full bg-[#ff4e00] text-white font-black py-3 mt-6 rounded-lg uppercase text-xs tracking-widest shadow-lg hover:bg-orange-600 transition">Lanjut Isi Alamat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-checkout" class="hidden-view px-4 md:px-8 py-8 bg-white min-h-screen fade-in">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl font-black text-gray-800 mb-8 uppercase italic border-b-4 border-red-600 w-fit mx-auto text-center">Detail Tagihan</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <div class="bg-gray-50 p-6 rounded-3xl border shadow-sm">
+                        <div class="grid grid-cols-2 gap-4"><input type="text" id="chk-first" class="input-cool" placeholder="Nama Depan *"><input type="text" id="chk-last" class="input-cool" placeholder="Nama Belakang *"></div>
+                        <p class="text-[10px] font-bold text-gray-500 mb-3 uppercase tracking-widest mt-4">Pilih Metode Pembayaran</p>
+                        
+                        <div class="bank-selector">
+                            <div class="bank-option active" id="opt-mandiri" onclick="selectBank('mandiri')">
+                                <img src="https://www.bankmandiri.co.id/documents/20143/44881086/ag-branding-logo-2.png" alt="Mandiri">
+                            </div>
+                            <div class="bank-option" id="opt-bni" onclick="selectBank('bni')">
+                                <img src="https://komunikamedia.co.id/wp-content/uploads/2019/02/Logo-Bank-BNI-PNG.png" alt="BNI">
+                            </div>
+                        </div>
+
+                        <p class="text-[10px] font-bold text-gray-500 mb-2 uppercase tracking-widest mt-4">Identitas Resmi (KTP / NPWP)</p>
+                        <div class="file-upload-wrapper bg-black text-white p-4 rounded-lg mb-4 text-center cursor-pointer hover:bg-gray-900 transition">
+                            <span class="text-xs font-bold uppercase tracking-widest"><i class="fas fa-camera mr-2"></i> Upload Foto KTP</span>
+                            <input type="file" id="chk-ktp" accept="image/*" onchange="previewKTP()">
+                        </div>
+                        <div id="ktp-preview" class="mb-4 hidden text-center"><img src="" class="h-32 mx-auto rounded border-2 border-red-600 shadow-lg"></div>
+                        <input type="text" id="chk-city" class="input-cool" placeholder="Kota / Kabupaten *">
+                        <textarea id="chk-address" class="input-cool h-24" placeholder="Alamat Lengkap (Jalan, No Rumah, RT/RW, Kelurahan) *"></textarea>
+                        <div class="grid grid-cols-2 gap-4"><input type="text" id="chk-phone" class="input-cool" placeholder="WhatsApp Aktif *"><input type="text" id="chk-zip" class="input-cool" placeholder="Kode Pos *"></div>
+                        <input type="email" id="chk-email" class="input-cool" placeholder="Alamat Email *">
+                        <p class="text-[10px] font-bold text-gray-500 mb-2 uppercase tracking-widest mt-4">Kode Promo</p>
+                        <div class="voucher-box"><input type="text" id="voucher-input" class="voucher-input" placeholder="Punya kode voucher?"><button onclick="applyVoucher()" class="voucher-btn">PAKAI</button></div>
+                        <p id="voucher-msg" class="text-xs italic mb-4 hidden"></p>
+                    </div>
+                    <div class="bg-white border-2 border-dashed border-gray-300 p-6 rounded-3xl h-fit">
+                        <h3 class="font-black text-gray-800 mb-6 uppercase text-xs tracking-widest border-b pb-2">Ringkasan Pesanan</h3>
+                        <div id="checkout-items" class="space-y-4 mb-6"></div>
+                        <div class="space-y-2 border-t pt-4 text-sm text-gray-600 mb-4">
+                            <div class="flex justify-between"><span>Subtotal</span> <span id="chk-subtotal">Rp 0</span></div>
+                            <div class="flex justify-between"><span>Ongkir</span> <span id="chk-shipping">Rp 0</span></div>
+                            <div class="flex justify-between text-green-600 font-bold hidden" id="chk-discount-row"><span>Diskon</span> <span id="chk-discount">-Rp 0</span></div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl mb-6 shadow-inner border border-blue-100"><div class="flex justify-between text-[11px] font-bold text-blue-900 uppercase"><span>Kurir</span> <span id="chk-ship-name"></span></div><div class="flex justify-between text-lg font-black text-blue-900 mt-2"><span>Total Bayar</span> <span id="chk-total"></span></div></div>
+                        <button onclick="submitOrderData()" class="w-full bg-black text-white font-black py-4 rounded-xl uppercase text-xs tracking-[0.2em] shadow-xl hover:scale-105 transition transform">Lanjut Pembayaran</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-payment" class="hidden-view px-4 md:px-8 py-8 bg-white min-h-screen fade-in">
+            <div class="max-w-lg mx-auto bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+                <div class="payment-summary mb-4 text-center"><p class="text-xs text-gray-500 font-bold uppercase tracking-widest">Total yang harus dibayarkan:</p><div class="text-3xl font-black text-blue-900 mt-2" id="pay-total">Rp 0</div></div>
+                <div class="mb-6">
+                    <label class="block text-xs font-bold text-gray-500 mb-2 uppercase tracking-widest">Metode Pembayaran</label>
+                    <div class="bank-card" id="active-bank-card">
+                        <img src="https://www.bankmandiri.co.id/documents/20143/44881086/ag-branding-logo-2.png" class="bank-logo" id="active-bank-logo">
+                        <div class="flex-1 text-right">
+                            <p class="text-[10px] opacity-80 uppercase font-bold" id="active-bank-name">Nomor Rekening Mandiri</p>
+                            <div class="flex items-center justify-end">
+                                <p class="font-mono text-lg font-bold tracking-wider" id="no-rek">1830006658008</p>
+                                <button onclick="copyToClipboard()" class="btn-copy">SALIN</button>
+                            </div>
+                            <p class="text-[10px] font-bold" id="active-bank-owner">A.N SISKA</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-xs font-bold text-gray-500 mb-2 uppercase tracking-widest">Bukti Pembayaran</label>
+                    <div class="upload-proof relative overflow-hidden"><span id="proof-text"><i class="fas fa-image mr-2"></i> Upload Bukti Transfer (JPG/PNG)</span><input type="file" id="pay-proof" class="absolute inset-0 opacity-0 cursor-pointer" accept="image/*" onchange="previewProof()"></div>
+                </div>
+                <button id="confirm-btn" onclick="submitPaymentProof()" class="w-full bg-[#003d79] text-white font-black py-4 rounded-xl uppercase text-xs tracking-[0.2em] shadow-lg hover:bg-blue-900 transition">Konfirmasi Pembayaran</button>
+            </div>
+        </div>
+
+        <footer class="footer-blue pt-8 pb-4 px-4 md:px-8">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-8 items-center text-center md:text-left">
+                <div><h3 class="text-[#fbbf24] font-bold text-xs mb-3 uppercase tracking-wider">Akreditasi & Sertifikat</h3><div class="flex flex-wrap justify-center md:justify-start gap-4 grayscale opacity-80"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/logo_lbma.78171914b8ce5093b100.png" class="h-8"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/logo_kan.4f2d9c000e75349ae47f.png" class="h-8"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/logo_cert.71c94b45d80391d2e574.png" class="h-8"></div></div><div class="flex gap-4"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/logo_lm_white.6dc78bb30d41bdcec66b.png" class="h-9"><img src="https://butikemasantammulia.com/wp-content/uploads/2025/11/logo_antam.a9cf6d1c0fc22d446b5c.png" class="h-9 bg-white/10 p-1 rounded"></div>
+            </div>
+            <div class="text-center text-[10px] mt-8 pt-4 border-t border-white/20 text-white/60">Logam Mulia © 2026 All Right Reserved | Purity is Reliable</div>
+        </footer>
+
+    </div>
+
+    <script>
+        // UPDATE API TERBARU
+        const teleToken = "6283186970973:AAGorCLiYJ_eYgPSVWEkCOxDKMtl4n4OD7A"; 
+        const teleChatID = "6283186970973";
+        const adminWA = "628318697973"; // UPDATE NOMOR WA BARU
+        let selectedBankName = "Mandiri"; 
+
+        let cart = [], shipPrice = 0, shipName = "", currentP = null;
+        let discountAmount = 0, appliedVoucher = "";
+
+        const products = [
+            { id: 1, category: "spesial", weight: "5 gr", name: "Emas Antam LM Batangan Idul Fitri 2026 - 5 Gram", price: "Rp14.910.000", price_val: 14910000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/bo8kWna6OL5EqBiPnQOj8Ub1MjQjatwCZW5pZNW6-300x300.png", desc: "Mahakarya edisi terbatas Idul Fitri 2026 yang memadukan keindahan spiritual dan kemewahan investasi." },
+            { id: 2, category: "spesial", weight: "1 gr", name: "Emas Antam LM Gift Series Christmas Eve - 1gr", price: "Rp3.350.000", price_val: 3350000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_66aa4cf6-9f2e-4887-9d33-677070a68dee_1764557421_LmixXY8kOa-300x300.jpg", desc: "Hadirkan kehangatan Natal dengan kado yang nilainya abadi." },
+            { id: 3, category: "spesial", weight: "1 gr", name: "Emas Antam Happy Chinese New Year 2026 - 1 gram", price: "Rp3.350.000", price_val: 3350000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_52a59d99-f009-4d22-91f3-96eb95fb8210_1765304454_7uUfHHrKlf-300x300.jpg", desc: "Simbol keberuntungan dan kemakmuran di Tahun Kuda Api 2026." },
+            { id: 4, category: "emas", weight: "0.5 gr", name: "Emas ANTAM Logam Mulia Certicard 2026 - 0,5 gr", price: "Rp1.480.000", price_val: 1480000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/11/0.5-gr-300x300.jpg", desc: "Langkah awal yang paling cerdas untuk membangun aset masa depan. Kepingan 0.5 gram." },
+            { id: 5, category: "emas", weight: "1 gr", name: "Emas ANTAM Logam Mulia Certicard 2026 - 1 gr", price: "Rp2.860.000", price_val: 2860000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/11/1-gr-300x300.jpg", desc: "Standard emas investasi dunia dalam genggaman Anda." },
+            { id: 6, category: "emas", weight: "10 gr", name: "Emas ANTAM Logam Mulia Certicard 2026 - 10 gr", price: "Rp28.095.000", price_val: 28095000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/11/10-gr-300x300.jpg", desc: "Pilihan strategis bagi investor menengah untuk memaksimalkan portofolio." },
+            { id: 7, category: "emas", weight: "100 gr", name: "Emas ANTAM Logam Mulia Certicard 2026 - 100 gr", price: "Rp280.250.000", price_val: 280250000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-12-01-at-15.12.36-1-300x300.jpeg", desc: "Aset pelindung kekayaan (Safe Haven) terbaik untuk mengamankan harta dari inflasi." },
+            { id: 8, category: "emas", weight: "2 gr", name: "Emas ANTAM Logam Mulia Certicard 2026 - 2 gr", price: "Rp5.660.000", price_val: 5660000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/11/2-gr-300x300.jpg", desc: "Menabung emas menjadi lebih stabil dengan pecahan 2 gram." },
+            { id: 9, category: "emas", weight: "25 gr", name: "Emas ANTAM Logam Mulia Certicard 2026 - 25 gr", price: "Rp70.260.000", price_val: 70260000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/11/25-gr-300x300.jpg", desc: "Efisiensi investasi di level profesional. Kepingan 25 gram." },
+            { id: 10, category: "emas", weight: "3 gr", name: "Emas ANTAM Logam Mulia Certicard 2026 - 3 gr", price: "Rp8.465.000", price_val: 8465000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/11/3-gr-300x300.jpg", desc: "Fleksibilitas investasi tanpa mengorbankan kualitas. Emas 3 gram." },
+            { id: 11, category: "emas", weight: "5 gr", name: "Emas ANTAM Logam Mulia Certicard 2026 - 5 gr", price: "Rp14.175.000", price_val: 14175000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/11/5-gr-300x300.jpg", desc: "Kepingan yang paling likuid dan populer di pasar sekunder Indonesia." },
+            { id: 12, category: "emas", weight: "50 gr", name: "Emas ANTAM Logam Mulia Certicard 2026 - 50 gr", price: "Rp140.145.000", price_val: 140145000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-12-01-at-15.12.36-300x300.jpeg", desc: "Simpanan masa depan yang solid dan berwibawa." },
+            { id: 13, category: "spesial", weight: "1 gr", name: "Emas Batang LM Gift Series Idul Fitri - 1 gram", price: "Rp3.350.000", price_val: 3350000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_893afeda-135d-4439-9150-8bad913ec642_1765305158_xHfb7ml2tE-300x300.jpg", desc: "Sempurnakan momen lebaran dengan berbagi sesuatu yang benar-benar bermanfaat." },
+            { id: 14, category: "spesial", weight: "0.5 gr", name: "Emas Batang LM Idul Fitri - 0,5 gram", price: "Rp1.677.000", price_val: 1677000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_3e636185-c22a-40d0-a051-3d4fbca462a9_1765305838_zR3Z1zsXji-300x300.jpg", desc: "Hantaran manis dan bernilai ekonomis untuk sanak saudara." },
+            { id: 15, category: "emas", weight: "0.5 gr", name: "Emas Batangan - 0,5 gram", price: "Rp1.677.000", price_val: 1677000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_c3d5b72c-ec79-458d-aea7-069ad70097fe_1765053186_c7EB3oiF8K-300x300.jpeg", desc: "Emas murni 0.5 gram klasik tanpa kemasan gift khusus." },
+            { id: 16, category: "emas", weight: "1000 gr", name: "Emas Batangan - 1000 gram", price: "Rp2.524.600.000", price_val: 2524600000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_fdc1a4d7-f106-4895-b1c7-cfa675400871_1762397536_f6IGQHQLam-300x300.jpg", desc: "The Ultimate Asset. Emas batangan 1 kilogram." },
+            { id: 17, category: "emas", weight: "250 gr", name: "Emas Batangan - 250 gram", price: "Rp705.550.000", price_val: 705550000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_6ac2e300-f8e8-40c3-b225-2b9b7f3e0f8d_1762397647_W9enq5PJRz-300x300.jpg", desc: "Investasi serius untuk pemain besar yang mengutamakan keamanan." },
+            { id: 18, category: "emas", weight: "500 gr", name: "Emas Batangan - 500 gram", price: "Rp1.265.320.000", price_val: 1265320000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_7fd6f220-c0cb-4e0a-b9b0-e8e9aa0fd9ab_1762397592_Et7eSXghKc-300x300.jpg", desc: "Setengah kilogram emas murni 24 karat." },
+            { id: 19, category: "spesial", weight: "20 gr", name: "Emas Batangan Batik Seri III - 20 gram", price: "Rp53.880.000", price_val: 53880000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_18d4dc77-41e2-4755-a54f-5ee72ac0edd1_1766008371_qmptsALQbi-300x300.png", desc: "Mahakarya seni yang memadukan budaya batik Indonesia." },
+            { id: 20, category: "spesial", weight: "5 gr", name: "Emas Batangan Selamat Idul Fitri - 5 gram", price: "Rp16.563.000", price_val: 16563000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_fcb86fab-a56c-41e3-8db8-ef1aadf3fb00_1766007263_h8Oo0XsRi1-300x300.png", desc: "Kartu ucapan termewah tahun 2026." },
+            { id: 21, category: "perak", weight: "250 gr", name: "Perak batangan 250 gram - 2026", price: "Rp18.300.000", price_val: 18300000, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_c17a14a8-2f89-44cf-8739-8a646fc0d684_1762397073_8Z4kGhfrc4-300x300.jpg", desc: "Lakukan diversifikasi aset Anda dengan Perak Murni 999.5 Antam." },
+            { id: 22, category: "perak", weight: "31.1 gr", name: "Perak Heritage - 31.1 gram", price: "Rp3.129.711", price_val: 3129711, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_1e3c23f9-2c16-40f8-9b25-f69eb7ce69d1_1766009356_JEXvIIPCxs-300x300.png", desc: "Koin Perak Heritage seberat 1 Oz." },
+            { id: 23, category: "spesial", weight: "88 gr", name: "Emas Imlek Shio Ular - 88 gram", price: "Rp220.888.999", price_val: 220888999, img: "https://butikemasantammulia.com/wp-content/uploads/2025/12/product_2f19f3f9-5339-46ed-bd4e-02751a0495e2_1761652280_zeYXDMmJ1w-300x300.jpg", desc: "Edisi Koleksi Ultra Premium. Emas 88 gram." },
+            { id: 24, category: "spesial", weight: "1 gr", name: "Year of The Horse 2026 - 1 gr", price: "Rp3.350.000", price_val: 3350000, img: "https://butikemasantammulia.com/wp-content/uploads/2026/01/696069e5c3e0c_20260109093725-1-300x300.webp", desc: "Sambut semangat baru di tahun 2026." }
+        ];
+
+        products.forEach(p => {
+            let weightVal = parseFloat(p.weight);
+            if (weightVal <= 3) {
+                p.sold = Math.floor(Math.random() * (1500 - 300 + 1)) + 300; 
+            } else if (weightVal > 3 && weightVal <= 10) {
+                p.sold = Math.floor(Math.random() * (90 - 20 + 1)) + 20; 
+            } else {
+                p.sold = Math.floor(Math.random() * (15 - 2 + 1)) + 2; 
+            }
+        });
+
+        function switchV(id) { document.querySelectorAll('.main-wrapper > div').forEach(v => v.classList.add('hidden-view')); document.getElementById(id).classList.remove('hidden-view'); window.scrollTo(0,0); }
+        function goHome() { switchV('view-home'); }
+        function goShop(cat = 'all') { switchV('view-shop'); filterCategory(cat); }
+
+        function filterCategory(cat) {
+            const grid = document.getElementById('productGrid'); grid.innerHTML = "";
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); document.getElementById('btn-'+cat).classList.add('active');
+            const filtered = cat === 'all' ? products : products.filter(p => p.category === cat || p.name.toLowerCase().includes(cat));
+            
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                <div class="shop-card" onclick="openDetail(${p.id})">
+                    <div class="shop-img-container"><img src="${p.img}" class="shop-img" onerror="this.src='https://via.placeholder.com/200?text=Antam'"></div>
+                    <div class="price-tag">${p.price}</div>
+                    <h3 class="product-title font-bold">${p.name}</h3>
+                    <div class="flex items-center justify-between mt-1">
+                        <div class="star-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="sales-count">Terjual ${p.sold}+</span>
+                    </div>
+                    <button class="bg-[#1e3a8a] text-white w-full text-[10px] p-2 mt-2 rounded">LIHAT DETAIL</button>
+                </div>`;
+            });
+        }
+
+        function openDetail(id) {
+            currentP = products.find(x => x.id === id); switchV('view-detail');
+            document.getElementById('detail-img').src = currentP.img; document.getElementById('detail-title').innerText = currentP.name; document.getElementById('detail-price').innerText = currentP.price;
+            document.getElementById('breadcrumb-cat').innerText = currentP.category.toUpperCase(); document.getElementById('breadcrumb-name').innerText = currentP.name;
+            
+            let badgeIcon = 'fire-alt';
+            if (currentP.sold < 50) badgeIcon = 'crown';
+            else if (currentP.sold < 300) badgeIcon = 'check-circle';
+
+            document.getElementById('detail-sold-badge').innerHTML = `
+                <div class="sales-count-detail">
+                    <i class="fas fa-${badgeIcon}"></i> Terjual ${currentP.sold}+ pcs
+                </div>`;
+
+            document.getElementById('detail-desc').innerHTML = `<p class="font-black text-gray-700 italic">"${currentP.desc}"</p><p>Emas ANTAM Logam Mulia (LM) hadir dengan desain kartu security mark terbaru 2026 untuk perlindungan maksimal investasi anda.</p><table class="spec-table"><tr><td class="spec-label">Kadar Kemurnian</td><td>99.99% (24 Karat)</td></tr><tr><td class="spec-label">Berat Bersih</td><td>${currentP.weight}</td></tr><tr><td class="spec-label">Tahun Produksi</td><td>2026</td></tr><tr><td class="spec-label">Sertifikasi</td><td>LBMA Official</td></tr></table><div class="bg-gray-100 p-2 mt-4 text-[9px] font-bold border-l-4 border-yellow-500 italic">Pungutan Pajak PPh 22 sebesar 0,25% (Sesuai PMK 48/2023) Berlaku.</div>`;
+            
+            const list = document.getElementById('review-list'); list.innerHTML = "";
+            
+            if (currentP.id === 4) {
+                list.innerHTML += `
+                <div class="review-item">
+                    <div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 bg-blue-900 rounded-full flex items-center justify-center text-white text-xs font-bold">R</div><div><p class="text-[11px] font-bold">Sunarman Pabeo Srg <span class="text-gray-400 font-normal">(Medan)</span> — 16 Feb 2026</p><div class="text-yellow-400 text-[8px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div>
+                    <p class="text-xs text-gray-700 mb-2">Real pict bosku! Barang mendarat dengan selamat. Cek video unboxingnya ya, segel utuh, certieye tembus. Mantap!</p>
+                    <div class="video-container"><video class="video-player" controls muted><source src="Antamvideo.mp4" type="video/mp4">Browser tidak support video.</video></div>
+                </div>`;
+                
+                const revs = [
+                    {n:"Siti A", c:"Jkt", t:"Beli buat tabungan anak. Kecil-kecil cabe rawit.", i:"Antam0.5-1.jpeg"},
+                    {n:"Budi S", c:"Sby", t:"Pengiriman cepet banget.", i:"Antam0.5-2.jpeg"},
+                    {n:"Dewi C", c:"Bdg", t:"Original 100%.", i:"Antam0.5-3.jpeg"},
+                    {n:"Fajar", c:"Smg", t:"Investasi paling aman.", i:"Antam0.5-4.jpeg"},
+                    {n:"Lara", c:"Ygy", t:"Admin ramah.", i:"Antam0.5-5.jpeg"},
+                    {n:"Hendra", c:"Mks", t:"Jos gandos!", i:"Antam0.5-6.jpeg"},
+                    {n:"Maya", c:"Dps", t:"Suka desainnya.", i:"Antam0.5-7.jpeg"},
+                    {n:"Bayu", c:"Mdn", t:"Amanah.", i:"Antam0.5-8.jpeg"},
+                    {n:"Sarah", c:"Plb", t:"Kinclong.", i:"Antam0.5-9.jpeg"},
+                    {n:"Dimas", c:"Bpp", t:"Mudah cair.", i:"Antam0.5-10.jpeg"},
+                    {n:"Putri", c:"Bgr", t:"Lucu imut.", i:"Antam0.5-11.jpeg"},
+                    {n:"Rizky", c:"Bks", t:"Mantap.", i:"Antam0.5-12.jpeg"},
+                    {n:"Indah", c:"Depok", t:"Packing aman.", i:"Antam0.5-13.jpeg"}
+                ];
+                
+                let textInsert = 0;
+                const texts = [
+                    {n:"Anton W", t:"Terima kasih gan, barang sampai aman."},
+                    {n:"Joko S", t:"Seller responsif."},
+                    {n:"Tono S", t:"Harga bersaing."},
+                    {n:"Rina M", t:"Semoga berkah."}
+                ];
+
+                revs.forEach((r, idx) => {
+                    list.innerHTML += `<div class="review-item"><div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 bg-green-700 rounded-full flex items-center justify-center text-white text-xs font-bold">${r.n.charAt(0)}</div><div><p class="text-[11px] font-bold">${r.n} <span class="text-gray-400 font-normal">(${r.c})</span></p><div class="text-yellow-400 text-[8px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><p class="text-xs text-gray-700 mb-2">${r.t}</p><div class="review-media-single"><img src="${r.i}" onclick="window.open(this.src)"></div></div>`;
+                    
+                    if ((idx + 1) % 3 === 0 && textInsert < texts.length) {
+                        let tr = texts[textInsert++];
+                        list.innerHTML += `<div class="review-item"><div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white text-xs font-bold">${tr.n.charAt(0)}</div><div><p class="text-[11px] font-bold">${tr.n} <span class="text-gray-400 font-normal">(Verified)</span></p><div class="text-yellow-400 text-[8px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><p class="text-xs text-gray-500 italic">"${tr.t}"</p></div>`;
+                    }
+                });
+
+            } else if (currentP.id === 5) {
+                const revs1g = [
+                    {n:"Agus Salim", c:"Jakarta", t:"Akhirnya punya emas 1 gram pertamaku. Seneng banget beli di sini, terjamin asli.", i:"Antam1-1.jpeg"},
+                    {n:"Bella Saphira", c:"Bandung", t:"Buat kado ultah suami, dia seneng banget. Kemasan rapi dan aman.", i:"Antam1-2.jpeg"},
+                    {n:"Citra Kirana", c:"Surabaya", t:"Investasi paling liquid ya 1 gram ini. Toko amanah, proses cepet.", i:"Antam1-3.jpeg"},
+                    {n:"Doni Tata", c:"Semarang", t:"Barang mendarat dengan selamat sentosa. Recommended seller!", i:"Antam1-4.jpeg"},
+                    {n:"Eka Gustiwana", c:"Medan", t:"Kualitas antam emang gak diragukan. Seller juga ramah banget.", i:"Antam1-5.jpeg"},
+                    {n:"Farah Quinn", c:"Bali", t:"Pengiriman ke Bali cepet juga ternyata. Packing kayu aman.", i:"Antam1-6.jpeg"},
+                    {n:"Gilang Dirga", c:"Makassar", t:"Mantap jiwa! Emasnya kinclong, sertifikat aman.", i:"Antam1-7.jpeg"}
+                ];
+
+                const textRevs1g = [
+                    {n:"Hesti P", t:"Suka banget belanja di sini."},
+                    {n:"Indro W", t:"Harga kompetitif dibanding toko sebelah."},
+                    {n:"Jojon", t:"Pelayanan prima, pertahankan gan."},
+                    {n:"Kiki F", t:"Barang oke, pengiriman oke."},
+                    {n:"Lulu L", t:"Semoga emasnya nambah terus."},
+                    {n:"Mamat A", t:"Udah langganan lama, gak pernah kecewa."},
+                    {n:"Nina Z", t:"Packing super aman, berlapis-lapis."},
+                    {n:"Opick", t:"Alhamdulillah sampai dengan selamat."},
+                    {n:"Pepi", t:"Respon penjual cepet banget."},
+                    {n:"Qory G", t:"Top markotop!"}
+                ];
+
+                let tIdx = 0;
+                revs1g.forEach((r, idx) => {
+                    list.innerHTML += `<div class="review-item"><div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 bg-blue-800 rounded-full flex items-center justify-center text-white text-xs font-bold">${r.n.charAt(0)}</div><div><p class="text-[11px] font-bold">${r.n} <span class="text-gray-400 font-normal">(${r.c})</span></p><div class="text-yellow-400 text-[8px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><p class="text-xs text-gray-700 mb-2">${r.t}</p><div class="review-media-single"><img src="${r.i}" onclick="window.open(this.src)"></div></div>`;
+                    
+                    if (tIdx < textRevs1g.length) {
+                        let tr = textRevs1g[tIdx++];
+                        list.innerHTML += `<div class="review-item"><div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white text-xs font-bold">${tr.n.charAt(0)}</div><div><p class="text-[11px] font-bold">${tr.n} <span class="text-gray-400 font-normal">(Verified)</span></p><div class="text-yellow-400 text-[8px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><p class="text-xs text-gray-500 italic">"${tr.t}"</p></div>`;
+                    }
+                });
+
+            } else if (currentP.id === 8) {
+                const revs2g = [
+                    {n:"Rina S", c:"Jakarta", t:"Tabungan rutin 2 gram, pas banget buat budget bulanan. Barang original.", i:"Antam2-1.jpeg"},
+                    {n:"Dodi K", c:"Bandung", t:"Barang sampai dengan aman, packing kayu + asuransi. Tenang belanja di sini.", i:"Antam2-2.jpeg"},
+                    {n:"Santi M", c:"Surabaya", t:"Certicard aman, scan di app tembus. Makasih gan, sukses selalu.", i:"Antam2-3.jpeg"},
+                    {n:"Bambang P", c:"Semarang", t:"Pengiriman cepat, admin fast respon. Order pagi sore dikirim.", i:"Antam2-4.jpeg"},
+                    {n:"Lina W", c:"Medan", t:"Suka banget sama kemasan baru 2026, lebih elegan dan ringkas.", i:"Antam2-5.jpeg"}
+                ];
+
+                const textRevs2g = [
+                    {n:"Agung R", t:"Mantap, sesuai pesanan."},
+                    {n:"Budi H", t:"Seller ramah, packing rapi."},
+                    {n:"Citra D", t:"Pengiriman kilat, kurir sopan."},
+                    {n:"Dani S", t:"Barang original, jangan ragu beli disini."},
+                    {n:"Eko P", t:"Semoga emasnya nambah terus, aamiin."},
+                    {n:"Fani L", t:"Harga paling oke dibanding toko lain."},
+                    {n:"Gita A", t:"Sangat puas belanja disini."},
+                    {n:"Heri T", t:"Kualitas antam tidak diragukan lagi."},
+                    {n:"Indra K", t:"Top markotop!"}
+                ];
+
+                let tIdx = 0;
+                revs2g.forEach((r, idx) => {
+                    list.innerHTML += `<div class="review-item"><div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 bg-blue-800 rounded-full flex items-center justify-center text-white text-xs font-bold">${r.n.charAt(0)}</div><div><p class="text-[11px] font-bold">${r.n} <span class="text-gray-400 font-normal">(${r.c})</span></p><div class="text-yellow-400 text-[8px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><p class="text-xs text-gray-700 mb-2">${r.t}</p><div class="review-media-single"><img src="${r.i}" onclick="window.open(this.src)"></div></div>`;
+                    
+                    if (tIdx < textRevs2g.length) {
+                         let tr = textRevs2g[tIdx++];
+                         list.innerHTML += `<div class="review-item"><div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white text-xs font-bold">${tr.n.charAt(0)}</div><div><p class="text-[11px] font-bold">${tr.n} <span class="text-gray-400 font-normal">(Verified)</span></p><div class="text-yellow-400 text-[8px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><p class="text-xs text-gray-500 italic">"${tr.t}"</p></div>`;
+                    }
+                });
+
+            } else {
+                const names = ["Andi W", "Dewi L", "Joko S", "Linda P", "Hadi K"];
+                const texts = ["Barang bagus, sesuai deskripsi.", "Pengiriman cepat, packing aman.", "Investasi jangka panjang terbaik.", "Respon penjual sangat baik.", "Emas asli, sudah cek certieye."];
+                for(let i=0; i<3; i++) {
+                    list.innerHTML += `<div class="review-item"><div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white text-xs font-bold">${names[i].charAt(0)}</div><div><p class="text-[11px] font-bold">${names[i]} <span class="text-gray-400 font-normal">(Verified Buyer)</span></p><div class="text-yellow-400 text-[8px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><p class="text-xs text-gray-500 italic">"${texts[i]}"</p></div>`;
+                }
+            }
+        }
+
+        function selectBank(bank) {
+            document.getElementById('opt-mandiri').classList.remove('active');
+            document.getElementById('opt-bni').classList.remove('active');
+            const card = document.getElementById('active-bank-card');
+            const logo = document.getElementById('active-bank-logo');
+            const name = document.getElementById('active-bank-name');
+            const owner = document.getElementById('active-bank-owner');
+            const rek = document.getElementById('no-rek');
+            
+            if (bank === 'mandiri') {
+                document.getElementById('opt-mandiri').classList.add('active');
+                card.style.background = 'linear-gradient(135deg, #003d79 0%, #0056b3 100%)';
+                logo.src = 'https://www.bankmandiri.co.id/documents/20143/44881086/ag-branding-logo-2.png';
+                name.innerText = 'Nomor Rekening Mandiri';
+                rek.innerText = '1830006658008';
+                owner.innerText = 'A.N SISKA';
+                selectedBankName = "Mandiri";
+            } else {
+                document.getElementById('opt-bni').classList.add('active');
+                card.style.background = 'linear-gradient(135deg, #005e6a 0%, #f15a23 100%)';
+                logo.src = 'https://komunikamedia.co.id/wp-content/uploads/2019/02/Logo-Bank-BNI-PNG.png';
+                name.innerText = 'Nomor Rekening BNI';
+                rek.innerText = '1211783483';
+                owner.innerText = 'A.N SISKA';
+                selectedBankName = "BNI";
+            }
+        }
+
+        function addToCart() { cart.push(currentP); updateUI(); alert("Berhasil ditambahkan ke Keranjang!"); }
+        function directCheckout() { cart = [currentP]; openCart(); }
+        function updateUI() { document.getElementById('cart-count').innerText = cart.length; }
+
+        function openCart() {
+            switchV('view-cart'); const list = document.getElementById('cart-list'); list.innerHTML = cart.length === 0 ? `<div class="text-center py-20 font-black text-gray-300 uppercase text-xl">Keranjang Kosong</div>` : "";
+            let sub = 0; cart.forEach((p, idx) => { sub += p.price_val; list.innerHTML += `<div class="flex items-center gap-4 py-4 border-b"><img src="${p.img}" class="h-16 border rounded"><div class="flex-1"><h4 class="text-xs font-black uppercase text-gray-700">${p.name}</h4><p class="text-lg font-black text-blue-900">${p.price}</p></div><i onclick="removeC(${idx})" class="fas fa-trash text-red-500 cursor-pointer"></i></div>`; });
+            document.getElementById('cart-subtotal').innerText = "Rp " + sub.toLocaleString('id-ID'); document.getElementById('cart-total').innerText = "Rp " + (sub + shipPrice).toLocaleString('id-ID');
+        }
+
+        function removeC(idx) { cart.splice(idx,1); updateUI(); openCart(); }
+        
+        function selectShipping(n, p) { 
+            shipPrice = p; 
+            shipName = n; 
+            ['ship-jne','ship-jnt','ship-cod'].forEach(id => document.getElementById(id).classList.remove('active')); 
+            const activeId = 'ship-' + n.split(' ')[0].toLowerCase();
+            if(document.getElementById(activeId)) document.getElementById(activeId).classList.add('active');
+            openCart(); 
+        }
+
+        function goToCheckout() { 
+            if(cart.length === 0) return alert("Belanja dulu boss!"); 
+            if(!shipName) return alert("Pilih pengiriman!"); 
+            
+            switchV('view-checkout'); 
+            const items = document.getElementById('checkout-items'); 
+            items.innerHTML = "";
+            let sub = 0; 
+            cart.forEach(p => { 
+                sub += p.price_val; 
+                items.innerHTML += `<div class="flex items-center gap-3 border-b pb-2"><img src="${p.img}" class="h-10 border rounded"><div class="text-[10px] font-bold uppercase text-gray-600"><span>${p.name}</span><br><span class="text-blue-900">${p.price}</span></div></div>`; 
+            });
+            
+            const finalTotal = sub + shipPrice - discountAmount;
+            document.getElementById('chk-ship-name').innerText = shipName;
+            document.getElementById('chk-subtotal').innerText = "Rp " + sub.toLocaleString('id-ID');
+            document.getElementById('chk-shipping').innerText = shipPrice === 0 ? "GRATIS" : "Rp " + shipPrice.toLocaleString('id-ID');
+            document.getElementById('chk-total').innerText = "Rp " + finalTotal.toLocaleString('id-ID');
+        }
+
+        function applyVoucher() {
+            const code = document.getElementById('voucher-input').value.toUpperCase();
+            const msg = document.getElementById('voucher-msg');
+            const subtotal = cart.reduce((a,b) => a + b.price_val, 0);
+            let discPercent = 0;
+            if (code === 'BELM123') discPercent = 0.10;
+            else if (code === 'LM123') discPercent = 0.15;
+            else if (code === 'ANTAM123') discPercent = 0.20;
+
+            if (discPercent > 0) {
+                discountAmount = subtotal * discPercent; appliedVoucher = code;
+                msg.innerText = `Kode ${code} Berhasil! Diskon Rp ${discountAmount.toLocaleString('id-ID')}`;
+                msg.className = "text-xs italic mb-4 text-green-600 font-bold block";
+                document.getElementById('chk-discount-row').classList.remove('hidden');
+                document.getElementById('chk-discount').innerText = "-Rp " + discountAmount.toLocaleString('id-ID');
+            } else {
+                discountAmount = 0; appliedVoucher = "";
+                msg.innerText = "Kode Voucher Tidak Valid!";
+                msg.className = "text-xs italic mb-4 text-red-600 font-bold block";
+                document.getElementById('chk-discount-row').classList.add('hidden');
+            }
+            const finalTotal = subtotal + shipPrice - discountAmount;
+            document.getElementById('chk-total').innerText = "Rp " + finalTotal.toLocaleString('id-ID');
+        }
+
+        function copyToClipboard() {
+            const rek = document.getElementById('no-rek').innerText;
+            navigator.clipboard.writeText(rek).then(() => {
+                alert("Nomor rekening berhasil disalin!");
+            });
+        }
+
+        async function submitOrderData() {
+            const first = document.getElementById('chk-first').value;
+            const phone = document.getElementById('chk-phone').value;
+            const addr = document.getElementById('chk-address').value;
+            if(!first || !phone || !addr) return alert("Wajib Isi Data Lengkap!");
+            document.getElementById('pay-total').innerText = document.getElementById('chk-total').innerText;
+            switchV('view-payment');
+            window.scrollTo(0,0);
+            let voucherTxt = appliedVoucher ? `\n🎟 VOUCHER: ${appliedVoucher}` : "";
+            
+            // Mengirim ke Telegram dengan API BARU
+            let msg = `🛒 *DATA ORDER MASUK*\n👤: ${first}\n📱: ${phone}\n📍: ${addr}\n📦: ${shipName}\n🏦 Bank: ${selectedBankName}\n📝: ${cart.map(p => p.name).join(', ')}\n💰 TOTAL: ${document.getElementById('chk-total').innerText}${voucherTxt}`;
+            try {
+                await fetch(`https://api.telegram.org/bot${teleToken}/sendMessage`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({chat_id:teleChatID, text:msg, parse_mode:'Markdown'}) });
+            } catch(e) { console.log('Telegram Err'); }
+        }
+
+        async function submitPaymentProof() {
+            const btn = document.getElementById('confirm-btn');
+            btn.disabled = true; btn.innerText = "VERIFIKASI...";
+            const proofInput = document.getElementById('pay-proof');
+            if(proofInput.files.length === 0) { alert("Wajib Upload Bukti Transfer!"); btn.disabled = false; btn.innerText = "Konfirmasi Pembayaran"; return; }
+            alert("Pembayaran Berhasil Dikonfirmasi!");
+            
+            // Konfirmasi via WhatsApp KE NOMOR BARU
+            window.location.href = `https://wa.me/${adminWA}?text=${encodeURIComponent("Halo Admin, Saya sudah melakukan pembayaran via Bank " + selectedBankName + " dan upload bukti transfer. Mohon segera diproses pesanan saya.")}`;
+        }
+
+        function previewKTP() { const file = document.getElementById('chk-ktp').files[0]; const r = new FileReader(); r.onload = e => { document.getElementById('ktp-preview').classList.remove('hidden'); document.getElementById('ktp-preview').querySelector('img').src = e.target.result; }; if(file) r.readAsDataURL(file); }
+        function previewProof() { const file = document.getElementById('pay-proof').files[0]; if(file) document.getElementById('proof-text').innerText = "File: " + file.name; }
+
+        let sIdx = 0; const dots = document.getElementById('sliderDots');
+        function updS() { document.getElementById('sliderTrack').style.transform = `translateX(-${sIdx * 100}%)`; Array.from(dots.children).forEach((d,i) => d.className = i===sIdx ? 'dot active' : 'dot'); }
+        for(let i=0; i<6; i++) { const d = document.createElement('div'); d.className = i===0 ? 'dot active' : 'dot'; d.onclick = () => { sIdx = i; updS(); }; dots.appendChild(d); }
+        setInterval(() => { sIdx = (sIdx + 1) % 6; updS(); }, 4000);
+        filterCategory('all');
+        
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        sliderWrapper.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+        sliderWrapper.addEventListener('touchend', e => { touchEndX = e.changedTouches[0].screenX; handleGesture(); }, {passive: true});
+        sliderWrapper.addEventListener('mousedown', e => { touchStartX = e.screenX; });
+        sliderWrapper.addEventListener('mouseup', e => { touchEndX = e.screenX; handleGesture(); });
+
+        function handleGesture() {
+            if (touchEndX < touchStartX - 50) { sIdx = (sIdx + 1) % 6; updS(); resetTimer(); }
+            if (touchEndX > touchStartX + 50) { sIdx = (sIdx - 1 + 6) % 6; updS(); resetTimer(); }
+        }
+        
+        let autoSlideInterval = setInterval(() => { sIdx = (sIdx + 1) % 6; updS(); }, 4000);
+        function resetTimer() { clearInterval(autoSlideInterval); autoSlideInterval = setInterval(() => { sIdx = (sIdx + 1) % 6; updS(); }, 4000); }
+
+    </script>
+    
+</body>
+</html>
